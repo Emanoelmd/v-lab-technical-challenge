@@ -34,7 +34,7 @@ const CourseCard = ({ course, currentUserId }) => {
 
         {isCreator && (
           <Button 
-            className="px-4 py-2  border text-[#444B56] hover:bg-gray-50 text-sm"
+            className="px-4 py-2  border text-[#444B56] text-sm"
           >
             Editar
           </Button>

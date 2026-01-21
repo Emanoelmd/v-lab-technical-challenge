@@ -7,7 +7,7 @@ const SearchBar = ({ placeholder, onSearch }) => {
         type="text"
         placeholder={placeholder}
         onChange={(e) => onSearch && onSearch(e.target.value)}
-        className="w-full py-3 px-6 rounded-md bg-[#AAFAC8] placeholder-gray-500 text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#50E3C2] transition-all"
+        className="w-full py-3 px-6 rounded-md bg-[#AAFAC8]/50 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-100 transition-all"
       />
     </div>
   );

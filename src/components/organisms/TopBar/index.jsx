@@ -12,7 +12,7 @@ const TopBar = ({
 }) => {
   return (
 
-    <div className="flex flex-col md:flex-row justify-between items-center gap-6 bg-[#E9FCEE] p-6  border-b border-[#d1f5db]">
+    <div className="flex flex-col md:flex-row justify-between items-center gap-6 bg-[#E9FCEE] p-6 shadow border border-gray-100">
       
       <div className="flex items-center gap-4 min-w-fit">
         <div className="w-14 h-14 rounded-full bg-white border-2 border-white shadow-sm"></div> 
