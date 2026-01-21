@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 
-// Import's componentes
 import FormField from '../../components/molecules/FormField';
 import Button from '../../components/atoms/Button';
 

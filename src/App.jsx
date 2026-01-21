@@ -4,13 +4,12 @@ import { AuthProvider } from './contexts/AuthContext';
 import useAuth from './hooks/useAuth';
 
 import Login from './pages/Login';
-import Dashboard from './pages/Dashboard'; // Certifique-se de criar este arquivo básico
+import Dashboard from './pages/Dashboard';
 
-// Componente para proteger rotas
+
 const PrivateRoute = ({ children }) => {
   const { authenticated } = useAuth();
   
-  // Se não estiver logado, manda de volta pro Login
   if (!authenticated) {
     return <Navigate to="/" />;
   }
@@ -23,10 +22,7 @@ const App = () => {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
-          {/* Rota Pública */}
           <Route path="/" element={<Login />} />
-
-          {/* Rota Privada */}
           <Route 
             path="/dashboard" 
             element={

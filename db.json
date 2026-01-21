@@ -1,5 +1,36 @@
 {
   "users": [
-    { "id": 1, "name": "Teste", "email": "teste@email.com", "password": "123456" }
-  ]
+    { "id": "1", "name": "Usuario Teste", "email": "teste@email.com", "password": "123456" },
+    { "id": "2", "name": "Usuario Teste 2", "email": "teste2@email.com", "password": "123456" }
+  ],
+  "courses": [
+    {
+      "id": "1",
+      "name": "Fundamentos de React",
+      "description": "Curso completo sobre Hooks e Context API.",
+      "start_date": "2026-02-01",
+      "end_date": "2026-06-01",
+      "creator_id": "1",
+      "instructors": ["2"]
+    },
+    {
+      "id": "2",
+      "name": "CSS com Tailwind",
+      "description": "Aprendendo a estilizar sem sair do HTML.",
+      "start_date": "2026-03-10",
+      "end_date": "2026-04-20",
+      "creator_id": "1",
+      "instructors": ["2"]
+    },
+    {
+      "id": "3",
+      "name": "UX/UI Design System",
+      "description": "Como criar interfaces consistentes e acessíveis.",
+      "start_date": "2026-05-15",
+      "end_date": "2026-08-30",
+      "creator_id": "2",
+      "instructors": ["1"]
+    }
+  ],
+  "lessons": []
 }
