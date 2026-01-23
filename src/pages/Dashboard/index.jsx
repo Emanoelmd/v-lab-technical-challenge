@@ -108,7 +108,7 @@ const Dashboard = () => {
           
           {filteredCreated.length > 0 && (
             <section className="mb-12">
-              <h3 className="text-xl font-bold text-gray-700 mb-6 border-l-4 border-[#50E3C2] pl-3">
+              <h3 className="text-xl font-bold text-gray-700 mb-6 border-l-4 border-[#ff5c00] pl-3">
                 Cursos Gerenciados por Mim ({filteredCreated.length})
               </h3>
               

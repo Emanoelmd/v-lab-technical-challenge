@@ -13,7 +13,7 @@ const CourseCard = ({ course, currentUserId, onEdit }) => {
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-lg font-bold text-[#ffffff]">{course.name}</h3>
 
-          <span className={`text-xs px-2 py-1 rounded-sm font-bold bg-[#ffffff]`}>
+          <span className={`text-xs px-2 py-1 rounded-sm font-bold  ${isCreator ? 'bg-[#ff5c00]' : 'bg-[#0072b1]'}`}>
             {isCreator ? 'Criador' : 'Instrutor'}
           </span>
         </div>
