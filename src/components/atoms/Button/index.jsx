@@ -6,7 +6,7 @@ const Button = ({ children, type = 'button', onClick, disabled, className = '' }
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`p-3 bg-[#52E88F] text-white font-bold rounded hover:brightness-95 transition-all disabled:opacity-70 ${className}`}
+      className={`p-3 bg-[#52E88F] text-white font-bold rounded hover:brightness-95 transition-all disabled:opacity-70 hover:bg-[#42AD6E] ${className}`}
     >
       {children}
     </button>

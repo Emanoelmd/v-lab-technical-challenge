@@ -6,7 +6,7 @@ const Sidebar = () => {
   const { user, logout } = useAuth();
 
   return (
-    <aside className="w-64 bg-[#52E88F] h-screen fixed left-0 top-0 flex flex-col justify-between p-6 shadow-xl z-20">
+    <aside className="w-64 bg-[#52E88F] h-screen fixed left-0 top-0 flex flex-col justify-between p-6 z-20">
       
       <div>
         <h1 className="text-2xl font-bold text-[#444B56] mb-10">CourseSphere</h1>

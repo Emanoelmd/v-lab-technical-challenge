@@ -2,20 +2,14 @@ import React from 'react';
 import SearchBar from '../../molecules/SearchBar';
 import Button from '../../atoms/Button';
 
-const TopBar = ({ 
-  userName,
-  courseRole,
-  searchPlaceholder = "Pesquise...",
-  buttonLabel,
-  onButtonClick,
-  onSearch
-}) => {
+
+const TopBar = ({userName, courseRole, searchPlaceholder = "Pesquise...", buttonLabel, onButtonClick, onSearch}) => {
   return (
 
-    <div className="flex flex-col md:flex-row justify-between items-center gap-6 bg-[#E9FCEE] p-6 shadow border border-gray-100">
+    <div className="flex flex-col md:flex-row justify-between items-center gap-6 bg-[#52E88F] p-6">
       
       <div className="flex items-center gap-4 min-w-fit">
-        <div className="w-14 h-14 rounded-full bg-white border-2 border-white shadow-sm"></div> 
+        <div className="w-14 h-14 rounded-full bg-white border-white "></div> 
         
         <div className="flex flex-col">
           <span className="font-bold text-[#2C3E50] text-xl leading-tight">
@@ -41,7 +35,7 @@ const TopBar = ({
       <div className="min-w-fit">
         <Button 
           onClick={onButtonClick}
-          className="px-6 py-3 text-sm font-bold bg-[#50E3C2] text-white "
+          className="px-6 py-3 text-sm font-bold !bg-[#3D4C4C] hover:!bg-[#4B6969] "
         >
           {buttonLabel}
         </Button>

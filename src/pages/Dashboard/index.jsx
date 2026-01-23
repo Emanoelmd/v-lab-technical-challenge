@@ -5,6 +5,7 @@ import CourseCard from '../../components/molecules/CourseCard';
 import Sidebar from '../../components/organisms/Sidebar';
 import TopBar from '../../components/organisms/TopBar';
 import Pagination from '../../components/molecules/Pagination';
+import CreateCourseModal from '../../components/organisms/CreateCourseModal';
 
 const ITEMS_PER_PAGE = 6;
 
@@ -16,6 +17,11 @@ const Dashboard = () => {
 
   const [pageCreated, setPageCreated] = useState(1);
   const [pageInstructor, setPageInstructor] = useState(1);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingCourse, setEditingCourse] = useState(null);
+
+  const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
     const fetchCourses = async () => {
@@ -44,6 +50,48 @@ const Dashboard = () => {
     return data.slice(startIndex, endIndex);
   };
 
+  const handleOpenCreate = () => {
+    setEditingCourse(null);
+    setIsModalOpen(true);
+  };
+
+  const handleOpenEdit = (course) => {
+    setEditingCourse(course);
+    setIsModalOpen(true);
+  };
+
+  const handleSaveCourse = async (courseData, id) => {
+    try {
+      if (id) {
+        await authService.updateCourse(id, courseData);
+      } else {
+        await authService.createCourse(courseData);
+      }
+      
+      setIsModalOpen(false);
+      window.location.reload(); 
+    } catch (error) {
+      console.error("Erro ao salvar curso:", error);
+      alert("Erro ao salvar curso. Verifique o console.");
+    }
+  };
+
+  useEffect(() => {
+    setPageCreated(1);
+    setPageInstructor(1);
+  }, [searchTerm]);
+
+  const filterCourses = (list) => {
+    if (!searchTerm) return list;
+    const lowerTerm = searchTerm.toLowerCase();
+    return list.filter(course => 
+      course.name.toLowerCase().includes(lowerTerm)
+    );
+  };
+
+  const filteredCreated = filterCourses(createdCourses);
+  const filteredInstructor = filterCourses(instructorCourses);
+
   return (
     <div className="min-h-screen bg-[#F0FFF4] flex">
       <Sidebar />
@@ -52,46 +100,53 @@ const Dashboard = () => {
         <TopBar 
           userName={user?.name}
           buttonLabel="+ Criar novo Curso"
-          onButtonClick={() => {}}
+          onButtonClick={handleOpenCreate}
+          onSearch={setSearchTerm}
         />
 
         <div className="p-10 flex-1 overflow-y-auto">
           
-          {createdCourses.length > 0 && (
+          {filteredCreated.length > 0 && (
             <section className="mb-12">
               <h3 className="text-xl font-bold text-gray-700 mb-6 border-l-4 border-[#50E3C2] pl-3">
-                Cursos Gerenciados por Mim ({createdCourses.length})
+                Cursos Gerenciados por Mim ({filteredCreated.length})
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {getPaginatedData(createdCourses, pageCreated).map(course => (
-                  <CourseCard key={course.id} course={course} currentUserId={user.id} />
+                {getPaginatedData(filteredCreated, pageCreated).map(course => (
+                  <CourseCard 
+                    key={course.id} 
+                    course={course} 
+                    currentUserId={user.id} 
+                    onEdit={handleOpenEdit} 
+                  />
                 ))}
               </div>
 
               <Pagination 
-                totalItems={createdCourses.length}
+                totalItems={filteredCreated.length}
                 itemsPerPage={ITEMS_PER_PAGE}
                 currentPage={pageCreated}
                 onPageChange={setPageCreated}
               />
             </section>
           )}
+          
 
-          {instructorCourses.length > 0 && (
+          {filteredInstructor.length > 0 && (
             <section>
               <h3 className="text-xl font-bold text-gray-700 mb-6 border-l-4 border-blue-400 pl-3">
-                Cursos Onde Sou Instrutor ({instructorCourses.length})
+                Cursos Onde Sou Instrutor ({filteredInstructor.length})
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {getPaginatedData(instructorCourses, pageInstructor).map(course => (
+                {getPaginatedData(filteredInstructor, pageInstructor).map(course => (
                   <CourseCard key={course.id} course={course} currentUserId={user.id} />
                 ))}
               </div>
 
               <Pagination 
-                totalItems={instructorCourses.length}
+                totalItems={filteredInstructor.length}
                 itemsPerPage={ITEMS_PER_PAGE}
                 currentPage={pageInstructor}
                 onPageChange={setPageInstructor}
@@ -100,6 +155,13 @@ const Dashboard = () => {
           )}
 
         </div>
+
+        <CreateCourseModal 
+          isOpen={isModalOpen} 
+          onClose={() => setIsModalOpen(false)}
+          onSave={handleSaveCourse}
+          initialData={editingCourse}
+        />
       </main>
     </div>
   );
