@@ -24,6 +24,21 @@ export const authService = {
   updateCourse: async (id, courseData) => {
     const response = await axios.put(`${API_URL}/courses/${id}`, courseData);
     return response.data;
-  }
-  
+  },
+
+  getCourseById: async (id) => {
+    const response = await axios.get(`${API_URL}/courses/${id}`);
+    return response.data;
+  },
+
+  getLessonsByCourseId: async (courseId) => {
+    const response = await axios.get(`${API_URL}/lessons?course_id=${courseId}`);
+    return response.data;
+  },
+
+  getAllUsers: async () => {
+    const response = await axios.get(`${API_URL}/users`);
+    return response.data;
+  },
+
 };

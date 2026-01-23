@@ -5,6 +5,7 @@ import useAuth from './hooks/useAuth';
 
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
+import DashboardClass from './pages/DashboardClass';
 
 
 const PrivateRoute = ({ children }) => {
@@ -31,6 +32,7 @@ const App = () => {
               </PrivateRoute>
             } 
           />
+          <Route path="/course/:id" element={<DashboardClass />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

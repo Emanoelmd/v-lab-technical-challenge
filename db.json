@@ -26,6 +26,7 @@
       ]
     },
     {
+      "id": "2",
       "name": "Tailwind CSS na Prática",
       "description": "Construa interfaces modernas e responsivas sem sair do seu HTML.",
       "start_date": "2026-02-15",
@@ -33,8 +34,7 @@
       "creator_id": "1",
       "instructors": [
         "2"
-      ],
-      "id": "2"
+      ]
     },
     {
       "id": "3",
@@ -45,196 +45,93 @@
       "creator_id": "1",
       "instructors": []
     },
+
     {
-      "name": "Next.js 14: Do Zero ao Deployment",
-      "description": "Server Actions, App Router e tudo o que há de novo no framework.",
-      "start_date": "2026-03-10",
-      "end_date": "2026-06-10",
-      "creator_id": "1",
-      "instructors": [
-        "2"
-      ],
-      "id": "4"
-    },
-    {
-      "id": "5",
-      "name": "Git e GitHub para Equipes",
-      "description": "Resolvendo conflitos, Pull Requests, Code Review e Git Flow.",
-      "start_date": "2026-04-01",
-      "end_date": "2026-04-15",
-      "creator_id": "1",
-      "instructors": []
-    },
-    {
-      "id": "6",
-      "name": "Acessibilidade Web (a11y)",
-      "description": "Como tornar suas aplicações inclusivas e compatíveis com leitores de tela.",
-      "start_date": "2026-04-20",
-      "end_date": "2026-05-20",
-      "creator_id": "1",
-      "instructors": [
-        "2"
-      ]
-    },
-    {
-      "id": "7",
-      "name": "Testes Automatizados com Jest",
-      "description": "Garanta a qualidade do seu código com testes unitários e de integração.",
-      "start_date": "2026-05-01",
-      "end_date": "2026-06-01",
-      "creator_id": "1",
-      "instructors": []
-    },
-    {
-      "id": "8",
-      "name": "Performance Web Avançada",
-      "description": "Otimização de imagens, lazy loading, bundles e Core Web Vitals.",
-      "start_date": "2026-05-15",
-      "end_date": "2026-06-15",
-      "creator_id": "1",
-      "instructors": [
-        "2"
-      ]
-    },
-    {
-      "id": "9",
-      "name": "JavaScript: As partes difíceis",
-      "description": "Closures, Event Loop, Prototypes e programação assíncrona a fundo.",
-      "start_date": "2026-06-01",
-      "end_date": "2026-08-01",
-      "creator_id": "1",
-      "instructors": []
-    },
-    {
-      "id": "10",
-      "name": "Mentoria de Carreira Tech",
-      "description": "Como se preparar para entrevistas, montar LinkedIn e portfólio.",
-      "start_date": "2026-07-01",
-      "end_date": "2026-12-01",
-      "creator_id": "1",
-      "instructors": [
-        "2"
-      ]
-    },
-    {
-      "id": "11",
-      "name": "Fundamentos de UI Design",
-      "description": "Teoria das cores, tipografia, grid e hierarquia visual para devs.",
-      "start_date": "2026-02-05",
-      "end_date": "2026-04-05",
+      "id": "21",
+      "name": "TypeScript: Tipagem Estática e Segura",
+      "description": "Adicione robustez ao seu JavaScript aprendendo interfaces, generics e tipos avançados.",
+      "start_date": "2026-07-10",
+      "end_date": "2026-08-10",
       "creator_id": "2",
       "instructors": [
         "1"
       ]
     },
     {
-      "id": "12",
-      "name": "Figma para Desenvolvedores",
-      "description": "Como navegar no Figma, exportar assets e inspecionar propriedades.",
-      "start_date": "2026-02-20",
-      "end_date": "2026-03-20",
+      "id": "22",
+      "name": "Node.js: Construindo APIs REST",
+      "description": "Desenvolvimento backend escalável usando Express, middlewares e conexão com banco de dados.",
+      "start_date": "2026-08-15",
+      "end_date": "2026-09-15",
       "creator_id": "2",
       "instructors": [
         "1"
       ]
-    },
-    {
-      "id": "13",
-      "name": "UX Research na Prática",
-      "description": "Entrevistas com usuários, testes de usabilidade e criação de personas.",
-      "start_date": "2026-03-01",
-      "end_date": "2026-05-01",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "14",
-      "name": "Construindo Design Systems",
-      "description": "Padronização de componentes, tokens e documentação viva.",
-      "start_date": "2026-03-15",
-      "end_date": "2026-06-15",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "15",
-      "name": "Prototipagem de Alta Fidelidade",
-      "description": "Criando interações complexas e animações no protótipo.",
-      "start_date": "2026-04-01",
-      "end_date": "2026-05-01",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "16",
-      "name": "Design para Mobile Apps",
-      "description": "Diretrizes do Material Design (Android) e Human Interface Guidelines (iOS).",
-      "start_date": "2026-04-10",
-      "end_date": "2026-06-10",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "17",
-      "name": "Acessibilidade no Design",
-      "description": "Contraste, tamanho de fonte e design inclusivo desde o rascunho.",
-      "start_date": "2026-05-01",
-      "end_date": "2026-05-30",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "18",
-      "name": "Workshop de Design Thinking",
-      "description": "Imersão, ideação, prototipação e teste. O processo completo.",
-      "start_date": "2026-05-20",
-      "end_date": "2026-05-25",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "19",
-      "name": "Gestão de Produtos Digitais",
-      "description": "Do discovery ao delivery. Métricas, roadmap e priorização.",
-      "start_date": "2026-06-01",
-      "end_date": "2026-09-01",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "20",
-      "name": "Facilitação de Workshops",
-      "description": "Como conduzir reuniões produtivas e dinâmicas de grupo.",
-      "start_date": "2026-06-15",
-      "end_date": "2026-06-20",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "name": "HTML5",
-      "description": "",
-      "start_date": "2026-02-01",
-      "end_date": "2026-06-01",
-      "creator_id": "1",
-      "instructors": [],
-      "id": "4_gIdkr"
     }
   ],
-  "lessons": []
+  "lessons": [
+    {
+      "id": "101",
+      "course_id": "1",
+      "creator_id": "1",
+      "title": "Introdução aos Hooks e o useState",
+      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "status": "published",
+      "publish_date": "2026-02-01"
+    },
+    {
+      "id": "102",
+      "course_id": "1",
+      "creator_id": "1",
+      "title": "useEffect: Ciclo de Vida em Funções",
+      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "status": "published",
+      "publish_date": "2026-02-02"
+    },
+    {
+      "id": "103",
+      "course_id": "1",
+      "creator_id": "2",
+      "title": "Regras dos Hooks",
+      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "status": "draft",
+      "publish_date": "2026-03-01"
+    },
+    {
+      "id": "104",
+      "course_id": "1",
+      "creator_id": "1",
+      "title": "useRef e Acesso ao DOM",
+      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "status": "published",
+      "publish_date": "2026-02-03"
+    },
+    {
+      "id": "105",
+      "course_id": "1",
+      "creator_id": "1",
+      "title": "useMemo vs useCallback",
+      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "status": "archived",
+      "publish_date": "2026-01-20"
+    },
+    {
+      "id": "201",
+      "course_id": "2",
+      "creator_id": "1",
+      "title": "Instalação e Configuração no Vite",
+      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "status": "published",
+      "publish_date": "2026-02-15"
+    },
+    {
+      "id": "202",
+      "course_id": "2",
+      "creator_id": "2",
+      "title": "Utility-First: O Conceito",
+      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "status": "draft",
+      "publish_date": "2026-03-01"
+    }
+  ]
 }
