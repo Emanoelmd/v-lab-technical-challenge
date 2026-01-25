@@ -2,14 +2,14 @@
   "users": [
     {
       "id": "1",
-      "name": "Usuario Teste",
-      "email": "teste@email.com",
+      "name": "Usuario (Criador)",
+      "email": "criador@email.com",
       "password": "123456"
     },
     {
       "id": "2",
-      "name": "Usuario Teste 2",
-      "email": "teste2@email.com",
+      "name": "Usuario (Instrutor)",
+      "email": "instrutor@email.com",
       "password": "123456"
     }
   ],
@@ -57,6 +57,42 @@
       "instructors": [
         "1"
       ]
+    },
+    {
+      "name": "Tailwind CSS na Práticahgghg",
+      "description": "",
+      "start_date": "2026-03-02",
+      "end_date": "2026-10-10",
+      "creator_id": "1",
+      "instructors": [],
+      "id": "Ac7ltTe"
+    },
+    {
+      "name": "hffhfhgf",
+      "description": "fgfhfgh",
+      "start_date": "2001-03-02",
+      "end_date": "2027-02-02",
+      "creator_id": "1",
+      "instructors": [],
+      "id": "HvBMCmZ"
+    },
+    {
+      "name": "fghfghfghdf",
+      "description": "fghfghf",
+      "start_date": "2026-02-01",
+      "end_date": "2026-05-05",
+      "creator_id": "1",
+      "instructors": [],
+      "id": "tAgalPr"
+    },
+    {
+      "name": "Tailwind CSS na Prática",
+      "description": "czxczxcz",
+      "start_date": "2025-02-01",
+      "end_date": "2026-05-05",
+      "creator_id": "1",
+      "instructors": [],
+      "id": "WFa234F"
     }
   ],
   "lessons": [

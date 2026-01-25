@@ -69,6 +69,22 @@ export const authService = {
   getUserByEmail: async (email) => {
     const response = await axios.get(`${API_URL}/users`, { params: { email } });
     return response.data.length > 0 ? response.data[0] : null;
-  }
+  },
+
+  async getUserNotifications(userId) {
+    const courses = await this.getCourses();
+    
+    const invites = courses.filter(course => {
+      const isInstructor = course.instructors && (
+        course.instructors.includes(userId) || 
+        course.instructors.includes(String(userId))
+      );
+      const isCreator = String(course.creator_id) === String(userId);
+      
+      return isInstructor && !isCreator;
+    });
+
+    return invites;
+  },
 
 };

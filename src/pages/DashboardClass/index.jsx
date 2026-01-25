@@ -2,12 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { authService } from '../../services/apiLocal';
-
 import TopBar from '../../components/organisms/TopBar';
 import Pagination from '../../components/molecules/Pagination';
 import LessonCard from '../../components/molecules/LessonCard';
-
-import CourseDetailsPanel from '../../components/organisms/CourseDetailsPanel';
+import CourseInfoPanel from '../../components/organisms/CourseInfoPanel'; 
 import CreateLessonModal from '../../components/organisms/CreateLessonModal';
 import DeleteConfirmationModal from '../../components/organisms/DeleteConfirmationModal';
 
@@ -17,21 +15,25 @@ const DashboardClass = () => {
   const { id } = useParams();
   const { user } = useAuth();
   const navigate = useNavigate();
-
+  
   const [course, setCourse] = useState(null);
   const [lessons, setLessons] = useState([]);
   const [usersMap, setUsersMap] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
-
   const [selectedLesson, setSelectedLesson] = useState(null);
+  
+  const [searchTerm, setSearchTerm] = useState(''); 
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [lessonToEdit, setLessonToEdit] = useState(null);
-
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
-  
 
+  if (!user) {
+     return null; 
+  }
+  
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -97,7 +99,7 @@ const DashboardClass = () => {
     }
   };
 
-const handleOpenDeleteModal = () => {
+  const handleOpenDeleteModal = () => {
     if (!selectedLesson) return;
     setIsDeleteModalOpen(true);
   };
@@ -107,11 +109,8 @@ const handleOpenDeleteModal = () => {
 
     try {
       setIsSaving(true);
-      
       await authService.deleteLesson(selectedLesson.id);
-
       setLessons((prev) => prev.filter((l) => l.id !== selectedLesson.id));
-      
       setSelectedLesson(null);
       setIsDeleteModalOpen(false);
       alert("Aula excluída com sucesso!");
@@ -124,22 +123,13 @@ const handleOpenDeleteModal = () => {
     }
   };
 
+  const filteredLessons = lessons.filter(lesson => 
+    lesson.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   const getPaginatedLessons = () => {
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-    return lessons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
-  };
-
-  const canEditLesson = (lesson) => {
-    if (!lesson || !user || !course) return false;
-    
-    const currentUserId = String(user.id);
-    const courseOwnerId = String(course.creator_id);
-    const lessonCreatorId = String(lesson.creator_id);
-
-    const isCourseOwner = courseOwnerId === currentUserId;
-    const isLessonCreator = lessonCreatorId === currentUserId;
-
-    return isCourseOwner || isLessonCreator;
+    return filteredLessons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
   };
 
   const handleOpenEditModal = () => {
@@ -148,23 +138,28 @@ const handleOpenDeleteModal = () => {
   };
 
   const handleCloseModal = () => {
-        setIsModalOpen(false);
-        setLessonToEdit(null);
-    }
+      setIsModalOpen(false);
+      setLessonToEdit(null);
+  }
+
+  const handleSearch = (term) => {
+      setSearchTerm(term);
+      setCurrentPage(1); 
+  };
 
   if (loading) return <div className="p-10 flex justify-center text-[#3D4C4C]">Carregando...</div>;
 
   return (
     <div className="min-h-screen bg-[#F0FFF4] flex flex-col">
 
-<main className="flex-1 w-full  mx-auto flex flex-col h-screen">
+      <main className="flex-1 w-full mx-auto flex flex-col h-screen">
         <TopBar
           userName={user?.name}
           courseRole="Criador/Instrutor"
           searchPlaceholder="Pesquise o titulo da aula..."
-          buttonLabel="Criar nova aula"
+          buttonLabel="+ Criar nova Aula"
           onButtonClick={() => setIsModalOpen(true)} 
-          onSearch={(term) => console.log('Buscar aula:', term)}
+          onSearch={handleSearch} 
         />
 
         <div className="px-8 pt-4">
@@ -192,31 +187,39 @@ const handleOpenDeleteModal = () => {
                   onClick={() => setSelectedLesson(lesson)}
                 />
               ))}
+              
+              {filteredLessons.length === 0 && (
+                  <div className="col-span-full text-center text-gray-500 mt-10">
+                      Nenhuma aula encontrada com "{searchTerm}".
+                  </div>
+              )}
             </div>
-            <Pagination
-              totalItems={lessons.length}
-              itemsPerPage={ITEMS_PER_PAGE}
-              currentPage={currentPage}
-              onPageChange={setCurrentPage}
-            />
+            
+            {filteredLessons.length > 0 && (
+                <Pagination
+                totalItems={filteredLessons.length}
+                itemsPerPage={ITEMS_PER_PAGE}
+                currentPage={currentPage}
+                onPageChange={setCurrentPage}
+                />
+            )}
           </div>
 
-          <aside className="w-1/3 p-8 ">
-
-              <CourseDetailsPanel
+          <aside className="w-1/3 p-8">
+              <CourseInfoPanel
                 course={course}
-                instructorName={usersMap[course.creator_id]}
-                selectedLesson={selectedLesson}
-                canEdit={canEditLesson(selectedLesson)}
-                onDelete={handleOpenDeleteModal}
-                onEdit={handleOpenEditModal}
+                usersMap={usersMap}
+                currentUserId={user?.id}
+                onEdit={() => console.log("Editar curso")} 
+                onDelete={() => console.log("Deletar curso")} 
+                onClose={() => console.log("Fechar painel")}
+                onUpdateCourse={(updatedCourse) => setCourse(updatedCourse)}
               />
-
-
           </aside>
 
         </div>
       </main>
+      
       <CreateLessonModal 
         isOpen={isModalOpen} 
         onClose={handleCloseModal}

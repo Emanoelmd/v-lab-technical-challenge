@@ -4,7 +4,8 @@ import Button from '../../atoms/Button';
 import Input from '../../atoms/Input';
 import { authService } from '../../../services/apiLocal';
 
-const InstructorManager = ({ course, usersMap, onUpdateCourse, currentUserId, isCreator }) => {
+const InstructorManager = ({ course, usersMap, onUpdateCourse, currentUserId, isCreator,onRemove}) => { 
+  
   const [newEmail, setNewEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -57,21 +58,6 @@ const InstructorManager = ({ course, usersMap, onUpdateCourse, currentUserId, is
     }
   };
 
-  const handleRemoveInstructor = async (userIdToRemove) => {
-    if (!window.confirm('Remover este instrutor?')) return;
-
-    try {
-      const updatedInstructors = instructorIds.filter(id => id !== userIdToRemove);
-      const updatedCourse = await authService.updateCourse(course.id, {
-        ...course,
-        instructors: updatedInstructors
-      });
-      onUpdateCourse(updatedCourse);
-    } catch (err) {
-      alert('Erro ao remover instrutor.');
-    }
-  };
-
   return (
     <div className="bg-black/20 p-4 rounded-lg border border-white/5 mt-6">
       <h4 className="text-sm font-bold text-white mb-4 uppercase tracking-wider">
@@ -90,7 +76,7 @@ const InstructorManager = ({ course, usersMap, onUpdateCourse, currentUserId, is
             </span>
             {isCreator && (
               <button 
-                onClick={() => handleRemoveInstructor(instId)}
+                onClick={() => onRemove(instId)} 
                 className="text-red-400 hover:text-red-300 text-xs font-bold px-2 transition-colors"
                 title="Remover Instrutor"
               >
@@ -131,7 +117,8 @@ InstructorManager.propTypes = {
   usersMap: PropTypes.object.isRequired,
   onUpdateCourse: PropTypes.func.isRequired,
   currentUserId: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  isCreator: PropTypes.bool
+  isCreator: PropTypes.bool,
+  onRemove: PropTypes.func
 };
 
 export default InstructorManager;

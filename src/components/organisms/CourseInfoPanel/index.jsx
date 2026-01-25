@@ -1,17 +1,47 @@
-import React from 'react';
+import React, { useState } from 'react';
 import PropTypes from 'prop-types';
+import { authService } from '../../../services/apiLocal';
 import Button from '../../atoms/Button';
 import InstructorManager from '../../molecules/InstructorManager';
+import DeleteConfirmationModal from '../DeleteConfirmationModal';
 
-const CourseInfoPanel = ({ 
-  course, 
-  usersMap, 
-  currentUserId, 
-  onEdit, 
-  onDelete, 
-  onClose,
-  onUpdateCourse
-}) => {
+const CourseInfoPanel = ({ course, usersMap, currentUserId, onEdit, onDelete, onClose, onUpdateCourse}) => {
+  
+  const [instructorToDelete, setInstructorToDelete] = useState(null);
+  const [isInstrModalOpen, setIsInstrModalOpen] = useState(false);
+  const [isRemovingInstr, setIsRemovingInstr] = useState(false);
+
+  const handleRequestRemoveInstructor = (instructorId) => {
+    setInstructorToDelete(instructorId);
+    setIsInstrModalOpen(true);
+  };
+
+  const handleConfirmRemoveInstructor = async () => {
+    if (!instructorToDelete || !course) return;
+
+    try {
+      setIsRemovingInstr(true);
+      
+      const currentInstructors = course.instructors || [];
+      const updatedInstructors = currentInstructors.filter(id => String(id) !== String(instructorToDelete));
+
+      const updatedCourse = await authService.updateCourse(course.id, {
+        ...course,
+        instructors: updatedInstructors
+      });
+
+      onUpdateCourse(updatedCourse);
+      
+      setIsInstrModalOpen(false);
+      setInstructorToDelete(null);
+
+    } catch (error) {
+      console.error("Erro ao remover instrutor", error);
+      alert("Erro ao remover instrutor.");
+    } finally {
+      setIsRemovingInstr(false);
+    }
+  };
   
   if (!course) {
     return (
@@ -31,7 +61,6 @@ const CourseInfoPanel = ({
 
   const isCreator = String(course.creator_id) === String(currentUserId);
   const creatorName = usersMap[course.creator_id] || "Desconhecido";
-  
   const labelClass = "text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1";
 
   return (
@@ -59,8 +88,6 @@ const CourseInfoPanel = ({
               <p className="text-lg font-bold text-white">{course.name}</p>
             </div>
 
-
-
             <div>
               <p className={labelClass}>Descrição</p>
               <p className="text-sm text-[#ffffff] leading-relaxed mt-1 opacity-90">
@@ -68,8 +95,6 @@ const CourseInfoPanel = ({
               </p>
             </div>
             
-
-
             <div>
               <p className={labelClass}>Criador do Curso</p>
               <div className="flex items-center gap-2 mt-1">
@@ -100,6 +125,7 @@ const CourseInfoPanel = ({
                     currentUserId={currentUserId}
                     isCreator={isCreator}
                     onUpdateCourse={onUpdateCourse}
+                    onRemove={handleRequestRemoveInstructor} 
                 />
             </div>
 
@@ -125,6 +151,15 @@ const CourseInfoPanel = ({
              </div>
           </div>
       )}
+
+      <DeleteConfirmationModal 
+        isOpen={isInstrModalOpen}
+        onClose={() => setIsInstrModalOpen(false)}
+        onConfirm={handleConfirmRemoveInstructor}
+        isLoading={isRemovingInstr}
+        itemName={`o instrutor ${usersMap?.[instructorToDelete] || 'selecionado'}`}
+      />
+
     </div>
   );
 };
