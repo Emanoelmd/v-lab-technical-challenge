@@ -41,4 +41,34 @@ export const authService = {
     return response.data;
   },
 
+  getLessonsByCourseId: async (courseId) => {
+    const response = await axios.get(`${API_URL}/lessons?course_id=${courseId}`);
+    return response.data;
+  },
+
+  createLesson: async (lessonData) => {
+    const response = await axios.post(`${API_URL}/lessons`, lessonData);
+    return response.data;
+  },
+
+  updateLesson: async (id, lessonData) => {
+    const response = await axios.put(`${API_URL}/lessons/${id}`, lessonData);
+    return response.data;
+  },
+
+  deleteLesson: async (id) => {
+    await axios.delete(`${API_URL}/lessons/${id}`);
+    return true;
+  },
+  
+  deleteCourse: async (id) => {
+    await axios.delete(`${API_URL}/courses/${id}`);
+    return true;
+  },
+
+  getUserByEmail: async (email) => {
+    const response = await axios.get(`${API_URL}/users`, { params: { email } });
+    return response.data.length > 0 ? response.data[0] : null;
+  }
+
 };

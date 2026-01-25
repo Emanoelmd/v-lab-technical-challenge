@@ -3,10 +3,13 @@ import { useParams, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { authService } from '../../services/apiLocal';
 
-import Sidebar from '../../components/organisms/Sidebar';
 import TopBar from '../../components/organisms/TopBar';
 import Pagination from '../../components/molecules/Pagination';
 import LessonCard from '../../components/molecules/LessonCard';
+
+import CourseDetailsPanel from '../../components/organisms/CourseDetailsPanel';
+import CreateLessonModal from '../../components/organisms/CreateLessonModal';
+import DeleteConfirmationModal from '../../components/organisms/DeleteConfirmationModal';
 
 const ITEMS_PER_PAGE = 6;
 
@@ -17,16 +20,22 @@ const DashboardClass = () => {
 
   const [course, setCourse] = useState(null);
   const [lessons, setLessons] = useState([]);
-  const [usersMap, setUsersMap] = useState({}); // Mapa para traduzir ID -> Nome
+  const [usersMap, setUsersMap] = useState({});
   const [currentPage, setCurrentPage] = useState(1);
   const [loading, setLoading] = useState(true);
+
+  const [selectedLesson, setSelectedLesson] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [lessonToEdit, setLessonToEdit] = useState(null);
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  
 
   useEffect(() => {
     const fetchData = async () => {
       try {
         setLoading(true);
-
-        // 1. Buscamos tudo em paralelo para ser mais rápido
         const [courseData, lessonsData, usersData] = await Promise.all([
           authService.getCourseById(id),
           authService.getLessonsByCourseId(id),
@@ -35,137 +44,193 @@ const DashboardClass = () => {
 
         if (!courseData) throw new Error("Curso não encontrado");
 
-        // 2. Criamos um "Dicionário" de usuários para acesso rápido
-        // Ex: { "1": "João", "2": "Maria" }
         const userDictionary = {};
         usersData.forEach(u => userDictionary[u.id] = u.name);
-        
+
         setCourse(courseData);
         setLessons(lessonsData);
         setUsersMap(userDictionary);
 
       } catch (error) {
         console.error("Erro ao carregar dados:", error);
-        alert("Erro ao carregar o curso. Você será redirecionado.");
         navigate('/dashboard');
       } finally {
         setLoading(false);
       }
     };
-
     fetchData();
   }, [id, navigate]);
+
+  const handleSaveLesson = async (lessonData) => {
+    try {
+      setIsSaving(true);
+
+      if (lessonToEdit) {
+        const updatedLesson = await authService.updateLesson(lessonToEdit.id, {
+           ...lessonToEdit,
+           ...lessonData
+        });
+
+        setLessons(prev => prev.map(l => l.id === lessonToEdit.id ? updatedLesson : l));
+        setSelectedLesson(updatedLesson);
+        alert('Aula atualizada com sucesso!');
+
+      } else {
+        const newLessonPayload = {
+          ...lessonData,
+          course_id: parseInt(id),
+          creator_id: user.id,
+        };
+        const createdLesson = await authService.createLesson(newLessonPayload);
+        setLessons(prev => [...prev, createdLesson]);
+        setSelectedLesson(createdLesson);
+      }
+      
+      setIsModalOpen(false);
+      setLessonToEdit(null);
+
+    } catch (error) {
+      console.error("Erro ao salvar:", error);
+      alert("Erro ao salvar a aula.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+const handleOpenDeleteModal = () => {
+    if (!selectedLesson) return;
+    setIsDeleteModalOpen(true);
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!selectedLesson) return;
+
+    try {
+      setIsSaving(true);
+      
+      await authService.deleteLesson(selectedLesson.id);
+
+      setLessons((prev) => prev.filter((l) => l.id !== selectedLesson.id));
+      
+      setSelectedLesson(null);
+      setIsDeleteModalOpen(false);
+      alert("Aula excluída com sucesso!");
+
+    } catch (error) {
+      console.error("Erro ao excluir:", error);
+      alert("Erro ao excluir a aula.");
+    } finally {
+      setIsSaving(false);
+    }
+  };
 
   const getPaginatedLessons = () => {
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     return lessons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
   };
 
-  if (loading) return <div className="p-10 flex justify-center text-[#3D4C4C]">Carregando dados da turma...</div>;
+  const canEditLesson = (lesson) => {
+    if (!lesson || !user || !course) return false;
+    
+    const currentUserId = String(user.id);
+    const courseOwnerId = String(course.creator_id);
+    const lessonCreatorId = String(lesson.creator_id);
+
+    const isCourseOwner = courseOwnerId === currentUserId;
+    const isLessonCreator = lessonCreatorId === currentUserId;
+
+    return isCourseOwner || isLessonCreator;
+  };
+
+  const handleOpenEditModal = () => {
+    setLessonToEdit(selectedLesson);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+        setIsModalOpen(false);
+        setLessonToEdit(null);
+    }
+
+  if (loading) return <div className="p-10 flex justify-center text-[#3D4C4C]">Carregando...</div>;
 
   return (
-    <div className="min-h-screen bg-[#F0FFF4] flex">
-      <Sidebar />
+    <div className="min-h-screen bg-[#F0FFF4] flex flex-col">
 
-      <main className="flex-1 ml-64 flex flex-col h-screen">
-        
-        <TopBar 
+<main className="flex-1 w-full  mx-auto flex flex-col h-screen">
+        <TopBar
           userName={user?.name}
           courseRole="Criador/Instrutor"
           searchPlaceholder="Pesquise o titulo da aula..."
           buttonLabel="Criar nova aula"
-          onButtonClick={() => alert('Abrir modal de Criar Aula')}
-          onSearch={(term) => {
-            // Lógica simples de filtro local (opcional)
-            // Se quiser filtrar na API seria uma nova chamada
-            console.log('Buscar aula:', term);
-          }}
+          onButtonClick={() => setIsModalOpen(true)} 
+          onSearch={(term) => console.log('Buscar aula:', term)}
         />
 
-        <div className="flex flex-1 overflow-hidden">
-          
-          {/* LISTA DE AULAS */}
-          <div className="flex-1 p-8 overflow-y-auto">
-            {lessons.length > 0 ? (
-              <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
-                  {getPaginatedLessons().map((lesson) => (
-                    <LessonCard 
-                      key={lesson.id}
-                      title={lesson.title}
-                      // Aqui usamos o mapa para pegar o nome pelo ID
-                      instructorName={usersMap[lesson.creator_id] || "Desconhecido"}
-                      status={lesson.status} // Passando o status que vem do JSON
-                      onClick={() => console.log('Clicou na aula', lesson.id)}
-                    />
-                  ))}
-                </div>
+        <div className="px-8 pt-4">
+            <button 
+                onClick={() => navigate('/dashboard')} 
+                className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#50E3C2] transition-colors pt-4"
+            >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                <span className="font-bold">Voltar para Meus Cursos</span>
+            </button>
+        </div>
 
-                <Pagination 
-                   totalItems={lessons.length}
-                   itemsPerPage={ITEMS_PER_PAGE}
-                   currentPage={currentPage}
-                   onPageChange={setCurrentPage}
+        <div className="flex flex-1 overflow-hidden">
+
+          <div className="flex-1 p-8 overflow-y-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+              {getPaginatedLessons().map((lesson) => (
+                <LessonCard
+                  key={lesson.id}
+                  title={lesson.title}
+                  instructorName={usersMap[lesson.creator_id] || "Desconhecido"}
+                  videoUrl={lesson.video_url}
+                  onClick={() => setSelectedLesson(lesson)}
                 />
-              </>
-            ) : (
-              <div className="text-center text-gray-500 mt-10">
-                <p>Nenhuma aula encontrada para este curso.</p>
-                <p className="text-sm">Clique em "Criar nova aula" para começar.</p>
-              </div>
-            )}
+              ))}
+            </div>
+            <Pagination
+              totalItems={lessons.length}
+              itemsPerPage={ITEMS_PER_PAGE}
+              currentPage={currentPage}
+              onPageChange={setCurrentPage}
+            />
           </div>
 
-          {/* PAINEL LATERAL */}
-          <aside className="w-1/3 bg-[#E9FCEE] border-l border-green-100 p-8 overflow-y-auto shadow-inner">
-            <h3 className="text-xl font-bold text-[#3D4C4C] mb-6">Detalhes do Curso</h3>
-            
-            <div className="space-y-6">
-              <div>
-                <label className="text-xs font-bold text-gray-500 uppercase">Nome</label>
-                <p className="text-lg font-bold text-[#3D4C4C]">{course.name}</p>
-              </div>
+          <aside className="w-1/3 p-8 ">
 
-              <div>
-                <label className="text-xs font-bold text-gray-500 uppercase">Descrição</label>
-                <p className="text-sm text-gray-700 leading-relaxed mt-1">
-                  {course.description || "Sem descrição."}
-                </p>
-              </div>
-              
-              {/* Exibe o nome do Dono do Curso também */}
-              <div>
-                <label className="text-xs font-bold text-gray-500 uppercase">Responsável</label>
-                <p className="text-sm font-medium text-[#3D4C4C]">
-                    {usersMap[course.creator_id] || "..."}
-                </p>
-              </div>
+              <CourseDetailsPanel
+                course={course}
+                instructorName={usersMap[course.creator_id]}
+                selectedLesson={selectedLesson}
+                canEdit={canEditLesson(selectedLesson)}
+                onDelete={handleOpenDeleteModal}
+                onEdit={handleOpenEditModal}
+              />
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="text-xs font-bold text-gray-500 uppercase">Início</label>
-                  <p className="text-sm font-medium text-[#3D4C4C]">
-                    {new Date(course.start_date).toLocaleDateString()}
-                  </p>
-                </div>
-                <div>
-                  <label className="text-xs font-bold text-gray-500 uppercase">Fim</label>
-                  <p className="text-sm font-medium text-[#3D4C4C]">
-                    {new Date(course.end_date).toLocaleDateString()}
-                  </p>
-                </div>
-              </div>
 
-              <div className="pt-8 border-t border-green-200 mt-8">
-                <p className="text-xs text-center text-gray-400 italic">
-                  Selecione uma aula para ver os detalhes.
-                </p>
-              </div>
-            </div>
           </aside>
 
         </div>
       </main>
+      <CreateLessonModal 
+        isOpen={isModalOpen} 
+        onClose={handleCloseModal}
+        onSave={handleSaveLesson}
+        isLoading={isSaving}
+        initialData={lessonToEdit}
+      />
+      <DeleteConfirmationModal
+        isOpen={isDeleteModalOpen}
+        onClose={() => setIsDeleteModalOpen(false)}
+        onConfirm={handleConfirmDelete}
+        isLoading={isSaving}
+        itemName={selectedLesson?.title}
+      />
     </div>
   );
 };

@@ -31,21 +31,11 @@
       "description": "Construa interfaces modernas e responsivas sem sair do seu HTML.",
       "start_date": "2026-02-15",
       "end_date": "2026-03-15",
-      "creator_id": "1",
+      "creator_id": "2",
       "instructors": [
-        "2"
+        "1"
       ]
     },
-    {
-      "id": "3",
-      "name": "Arquitetura Frontend Escalável",
-      "description": "Como organizar pastas, atomic design e gerenciamento de estado em grandes apps.",
-      "start_date": "2026-03-01",
-      "end_date": "2026-05-01",
-      "creator_id": "1",
-      "instructors": []
-    },
-
     {
       "id": "21",
       "name": "TypeScript: Tipagem Estática e Segura",
@@ -75,7 +65,7 @@
       "course_id": "1",
       "creator_id": "1",
       "title": "Introdução aos Hooks e o useState",
-      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
       "status": "published",
       "publish_date": "2026-02-01"
     },
@@ -84,7 +74,7 @@
       "course_id": "1",
       "creator_id": "1",
       "title": "useEffect: Ciclo de Vida em Funções",
-      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
       "status": "published",
       "publish_date": "2026-02-02"
     },
@@ -93,7 +83,7 @@
       "course_id": "1",
       "creator_id": "2",
       "title": "Regras dos Hooks",
-      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
       "status": "draft",
       "publish_date": "2026-03-01"
     },
@@ -102,7 +92,7 @@
       "course_id": "1",
       "creator_id": "1",
       "title": "useRef e Acesso ao DOM",
-      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
       "status": "published",
       "publish_date": "2026-02-03"
     },
@@ -111,7 +101,7 @@
       "course_id": "1",
       "creator_id": "1",
       "title": "useMemo vs useCallback",
-      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
       "status": "archived",
       "publish_date": "2026-01-20"
     },
@@ -120,7 +110,7 @@
       "course_id": "2",
       "creator_id": "1",
       "title": "Instalação e Configuração no Vite",
-      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
       "status": "published",
       "publish_date": "2026-02-15"
     },
@@ -129,7 +119,7 @@
       "course_id": "2",
       "creator_id": "2",
       "title": "Utility-First: O Conceito",
-      "video_url": "https://www.youtube.com/watch?v=xxxxxxxx",
+      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
       "status": "draft",
       "publish_date": "2026-03-01"
     }
