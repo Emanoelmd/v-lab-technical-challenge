@@ -65,7 +65,6 @@ const CreateLessonModal = ({ isOpen, onClose, onSave, isLoading, initialData }) 
           
 
 
-          {/* Título */}
           <div>
             <Label htmlFor="title" className="mb-1">Título da Aula</Label>
             <Input 
@@ -80,7 +79,6 @@ const CreateLessonModal = ({ isOpen, onClose, onSave, isLoading, initialData }) 
 
           
 
-          {/* URL do Vídeo */}
           <div>
             <Label htmlFor="video_url" className="mb-1">Link do YouTube</Label>
             <Input 
@@ -96,7 +94,6 @@ const CreateLessonModal = ({ isOpen, onClose, onSave, isLoading, initialData }) 
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-             {/* Data de Publicação */}
             <div>
                 <Label htmlFor="publish_date" className="mb-1">Data</Label>
                 <Input 
@@ -109,7 +106,6 @@ const CreateLessonModal = ({ isOpen, onClose, onSave, isLoading, initialData }) 
                 />
             </div>
 
-            {/* Status */}
             <div>
                 <Label htmlFor="status" className="mb-1">Status</Label>
                 <select 
@@ -126,7 +122,6 @@ const CreateLessonModal = ({ isOpen, onClose, onSave, isLoading, initialData }) 
             </div>
           </div>
 
-          {/* Footer / Botões */}
           <div className="pt-4 flex gap-3 mt-4 border-t border-gray-100">
             <Button 
               type="button" 
@@ -141,7 +136,6 @@ const CreateLessonModal = ({ isOpen, onClose, onSave, isLoading, initialData }) 
                 disabled={isLoading}
                 className="flex-1 bg-[#50E3C2] !text-[#333] font-bold"
             >
-              {/* Texto Dinâmico do Botão */}
               {isLoading 
                 ? 'Salvando...' 
                 : (initialData ? 'Salvar Alterações' : 'Criar Aula')

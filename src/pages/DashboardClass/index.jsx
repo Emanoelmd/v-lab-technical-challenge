@@ -2,10 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import useAuth from '../../hooks/useAuth';
 import { authService } from '../../services/apiLocal';
+
 import TopBar from '../../components/organisms/TopBar';
 import Pagination from '../../components/molecules/Pagination';
 import LessonCard from '../../components/molecules/LessonCard';
-import CourseInfoPanel from '../../components/organisms/CourseInfoPanel'; 
+
+import CourseDetailsPanel from '../../components/organisms/CourseDetailsPanel'; 
+
 import CreateLessonModal from '../../components/organisms/CreateLessonModal';
 import DeleteConfirmationModal from '../../components/organisms/DeleteConfirmationModal';
 
@@ -33,6 +36,11 @@ const DashboardClass = () => {
   if (!user) {
      return null; 
   }
+  
+  const canEditLesson = (lesson) => {
+    if (!lesson) return false;
+    return String(user.id) === String(course?.creator_id) || String(user.id) === String(lesson.creator_id);
+  };
   
   useEffect(() => {
     const fetchData = async () => {
@@ -162,7 +170,7 @@ const DashboardClass = () => {
           onSearch={handleSearch} 
         />
 
-        <div className="px-8 pt-4">
+        <div className="px-4 md:px-8 pt-4">
             <button 
                 onClick={() => navigate('/dashboard')} 
                 className="flex items-center gap-2 text-sm text-gray-500 hover:text-[#50E3C2] transition-colors pt-4"
@@ -174,9 +182,9 @@ const DashboardClass = () => {
             </button>
         </div>
 
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-col lg:flex-row flex-1 overflow-hidden h-full">
 
-          <div className="flex-1 p-8 overflow-y-auto">
+          <div className="flex-1 p-4 md:p-8 overflow-y-auto order-2 lg:order-1">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
               {getPaginatedLessons().map((lesson) => (
                 <LessonCard
@@ -205,15 +213,16 @@ const DashboardClass = () => {
             )}
           </div>
 
-          <aside className="w-1/3 p-8">
-              <CourseInfoPanel
+          <aside className="w-full lg:w-1/3 p-4 md:p-8 order-1 lg:order-2 bg-[#F0FFF4] lg:h-full overflow-y-auto">
+              <CourseDetailsPanel
                 course={course}
-                usersMap={usersMap}
-                currentUserId={user?.id}
-                onEdit={() => console.log("Editar curso")} 
-                onDelete={() => console.log("Deletar curso")} 
-                onClose={() => console.log("Fechar painel")}
-                onUpdateCourse={(updatedCourse) => setCourse(updatedCourse)}
+                instructorName={usersMap[course.creator_id]}
+                selectedLesson={selectedLesson}
+                canEdit={canEditLesson(selectedLesson)}
+                onDelete={handleOpenDeleteModal}
+                onEdit={handleOpenEditModal}
+                onClose={() => setSelectedLesson(null)}
+
               />
           </aside>
 
