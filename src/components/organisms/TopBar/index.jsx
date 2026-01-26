@@ -193,7 +193,7 @@ const TopBar = ({ onSearch, buttonLabel, onButtonClick, userRole }) => {
                         <p className="text-xs text-[#3D4C4C] font-medium">Logado como</p>
                         <p className="text-sm font-bold text-[#3D4C4C] truncate">{user?.email}</p>
                     </div>
-                    <button onClick={handleLogout} className="w-full text-left px-4 py-2 text-sm text-[#52E88F] hover:bg-gray-50 font-bold flex items-center gap-2">
+                    <button onClick={handleLogout} className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-gray-50 font-bold flex items-center gap-2 cursor-pointer hover:bg-gray-200">
                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
                         Sair da Conta
                     </button>

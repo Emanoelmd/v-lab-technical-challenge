@@ -10,7 +10,7 @@ const CourseDetailsPanel = ({
   canEdit, 
   onEdit, 
   onDelete,
-  onClose // NOVA PROP: Essencial para fechar no mobile
+  onClose
 }) => {
   if (!course) return null;
 
@@ -31,25 +31,17 @@ const CourseDetailsPanel = ({
 
   const labelClass = "text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1";
 
-  // --- RESPONSIVIDADE: DRAWER FLUTUANTE ---
-  // Se estiver no mobile e não tiver aula selecionada, a gente esconde o painel 
-  // para mostrar a lista. Se tiver aula, o painel aparece por cima (fixed).
-  
-  // Classe base para o container
   const containerClasses = `
-    /* MOBILE: Fixo, Overlay, desliza da direita */
     fixed inset-y-0 right-0 w-[90%] max-w-[400px] z-50 shadow-2xl 
     bg-[#3D4C4C] flex flex-col overflow-hidden 
     transition-transform duration-300 ease-in-out
     ${selectedLesson ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'}
 
-    /* DESKTOP: Estático, ocupa a coluna, sempre visível */
     lg:static lg:w-full lg:h-full lg:max-w-none lg:z-auto lg:shadow-none lg:border border-gray-700
   `;
 
   return (
     <>
-      {/* 1. OVERLAY MOBILE (Só aparece se tiver aula selecionada) */}
       {selectedLesson && (
         <div 
           className="fixed inset-0 bg-black/60 z-40 lg:hidden backdrop-blur-xl animate-fade-in"
@@ -57,10 +49,8 @@ const CourseDetailsPanel = ({
         />
       )}
 
-      {/* 2. PAINEL PRINCIPAL */}
       <div className={containerClasses}>
         
-        {/* Botão Fechar (Mobile Only - ou Desktop se preferir) */}
         {selectedLesson && (
             <button 
             onClick={onClose}
@@ -201,7 +191,7 @@ CourseDetailsPanel.propTypes = {
   canEdit: PropTypes.bool,
   onEdit: PropTypes.func,
   onDelete: PropTypes.func,
-  onClose: PropTypes.func, // Não esqueça de validar a prop
+  onClose: PropTypes.func,
 };
 
 export default CourseDetailsPanel;
