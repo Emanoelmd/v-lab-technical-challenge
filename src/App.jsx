@@ -24,6 +24,7 @@ const App = () => {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Login />} />
+          
           <Route 
             path="/dashboard" 
             element={
@@ -32,7 +33,15 @@ const App = () => {
               </PrivateRoute>
             } 
           />
-          <Route path="/course/:id" element={<DashboardClass />} />
+          <Route 
+            path="/course/:id" 
+            element={
+              <PrivateRoute>
+                <DashboardClass />
+              </PrivateRoute>
+            } 
+          />
+          
         </Routes>
       </BrowserRouter>
     </AuthProvider>

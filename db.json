@@ -17,7 +17,7 @@
     {
       "id": "1",
       "name": "Dominando React Hooks",
-      "description": "Aprenda a criar lógicas complexas e reutilizáveis com useState, useEffect e Custom Hooks.",
+      "description": "Curso avançado para aprender a criar lógicas complexas e reutilizáveis com useState, useEffect e Custom Hooks.",
       "start_date": "2026-02-01",
       "end_date": "2026-03-01",
       "creator_id": "1",
@@ -28,71 +28,13 @@
     {
       "id": "2",
       "name": "Tailwind CSS na Prática",
-      "description": "Construa interfaces modernas e responsivas sem sair do seu HTML.",
+      "description": "Construa interfaces modernas, responsivas e utilize o poder do Utility-First CSS em seus projetos React.",
       "start_date": "2026-02-15",
       "end_date": "2026-03-15",
       "creator_id": "2",
       "instructors": [
         "1"
       ]
-    },
-    {
-      "id": "21",
-      "name": "TypeScript: Tipagem Estática e Segura",
-      "description": "Adicione robustez ao seu JavaScript aprendendo interfaces, generics e tipos avançados.",
-      "start_date": "2026-07-10",
-      "end_date": "2026-08-10",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "id": "22",
-      "name": "Node.js: Construindo APIs REST",
-      "description": "Desenvolvimento backend escalável usando Express, middlewares e conexão com banco de dados.",
-      "start_date": "2026-08-15",
-      "end_date": "2026-09-15",
-      "creator_id": "2",
-      "instructors": [
-        "1"
-      ]
-    },
-    {
-      "name": "Tailwind CSS na Práticahgghg",
-      "description": "",
-      "start_date": "2026-03-02",
-      "end_date": "2026-10-10",
-      "creator_id": "1",
-      "instructors": [],
-      "id": "Ac7ltTe"
-    },
-    {
-      "name": "hffhfhgf",
-      "description": "fgfhfgh",
-      "start_date": "2001-03-02",
-      "end_date": "2027-02-02",
-      "creator_id": "1",
-      "instructors": [],
-      "id": "HvBMCmZ"
-    },
-    {
-      "name": "fghfghfghdf",
-      "description": "fghfghf",
-      "start_date": "2026-02-01",
-      "end_date": "2026-05-05",
-      "creator_id": "1",
-      "instructors": [],
-      "id": "tAgalPr"
-    },
-    {
-      "name": "Tailwind CSS na Prática",
-      "description": "czxczxcz",
-      "start_date": "2025-02-01",
-      "end_date": "2026-05-05",
-      "creator_id": "1",
-      "instructors": [],
-      "id": "WFa234F"
     }
   ],
   "lessons": [
@@ -100,8 +42,8 @@
       "id": "101",
       "course_id": "1",
       "creator_id": "1",
-      "title": "Introdução aos Hooks e o useState",
-      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
+      "title": "Introdução aos Hooks e useState",
+      "video_url": "https://www.youtube.com/watch?v=dpw9EHDh2bM",
       "status": "published",
       "publish_date": "2026-02-01"
     },
@@ -109,8 +51,8 @@
       "id": "102",
       "course_id": "1",
       "creator_id": "1",
-      "title": "useEffect: Ciclo de Vida em Funções",
-      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
+      "title": "useEffect: Ciclo de Vida",
+      "video_url": "https://www.youtube.com/watch?v=ra9dfE1LlhM",
       "status": "published",
       "publish_date": "2026-02-02"
     },
@@ -118,46 +60,28 @@
       "id": "103",
       "course_id": "1",
       "creator_id": "2",
-      "title": "Regras dos Hooks",
-      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
+      "title": "Colaboração: Aula do Instrutor Convidado",
+      "video_url": "https://www.youtube.com/watch?v=jQc_bTFZ5_I",
       "status": "draft",
       "publish_date": "2026-03-01"
     },
     {
-      "id": "104",
-      "course_id": "1",
-      "creator_id": "1",
-      "title": "useRef e Acesso ao DOM",
-      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
-      "status": "published",
-      "publish_date": "2026-02-03"
-    },
-    {
-      "id": "105",
-      "course_id": "1",
-      "creator_id": "1",
-      "title": "useMemo vs useCallback",
-      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
-      "status": "archived",
-      "publish_date": "2026-01-20"
-    },
-    {
       "id": "201",
       "course_id": "2",
-      "creator_id": "1",
-      "title": "Instalação e Configuração no Vite",
-      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
+      "creator_id": "2",
+      "title": "Configurando Vite + Tailwind",
+      "video_url": "https://www.youtube.com/watch?v=pFaGjZEU0GE",
       "status": "published",
       "publish_date": "2026-02-15"
     },
     {
       "id": "202",
       "course_id": "2",
-      "creator_id": "2",
-      "title": "Utility-First: O Conceito",
-      "video_url": "https://www.youtube.com/watch?v=iHdK1VH-ntY",
-      "status": "draft",
-      "publish_date": "2026-03-01"
+      "creator_id": "1",
+      "title": "Responsive Design (Feito pelo Criador Visitante)",
+      "video_url": "https://www.youtube.com/watch?v=mr15Xzb1Ook",
+      "status": "published",
+      "publish_date": "2026-02-16"
     }
   ]
 }
