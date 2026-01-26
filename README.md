@@ -2,7 +2,6 @@
 
 Este projeto é uma aplicação Front-end desenvolvida como parte de um desafio técnico. O objetivo foi criar uma plataforma de listagem e gerenciamento de cursos, com foco em arquitetura limpa, performance e uso de **React Hooks**.
 
----
 
 ## 🎯 Destaque Técnico: Uso de React Hooks e Atomic Design
 
@@ -52,7 +51,6 @@ src/
 ├── pages/               # Telas da aplicação (Login, Dashboard)
 └── services/            # Integração com API/Backend (Axios)
 ```
----
 
 ## 🛠 Tecnologias Utilizadas
 
@@ -62,7 +60,6 @@ src/
 * **React Router DOM** (Navegação e proteção de rotas)
 * **Axios** (Requisições HTTP)
 
----
 
 ## 🚀 Instalação e Execução
 
